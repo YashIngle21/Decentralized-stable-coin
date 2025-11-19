@@ -12,7 +12,7 @@ contract DeployDSC is Script {
     address[] public tokenAddresses;
     address[] public priceFeedAddresses;
 
-    function run() external returns(DSCEngine, DecentralizedStableCoin) {
+    function run() external returns(DSCEngine, DecentralizedStableCoin, HelperConfig) {
 
         HelperConfig  config = new HelperConfig();
         (address wethUsdPriceFeed, address wbtcUsdPriceFeed, address weth, address wbtc, uint256 deployerKey) = config.activeNetworkConfig();
@@ -31,6 +31,6 @@ contract DeployDSC is Script {
 
         vm.stopBroadcast();
 
-        return (engine, dsc);
+        return (engine, dsc,config);
     }
 }

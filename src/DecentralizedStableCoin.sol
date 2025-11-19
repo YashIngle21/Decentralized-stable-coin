@@ -38,7 +38,7 @@ import {Ownable} from "@openzeppelin/contracts/access/Ownable.sol";  // this is 
 * This is a contract meant to governed by DSCEngine. This contract is just the ERC20 implementation of our stablecoin system.
 */
 
-abstract contract DecentralizedStableCoin is ERC20Burnable, Ownable {
+contract DecentralizedStableCoin is ERC20Burnable, Ownable {
 
     error DecentralizedStableCoin__AmountMustBeGreaterThanZero();
     error DecentralizedStableCoin__AmountMustBeGreaterThanBalance();
